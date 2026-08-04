@@ -1972,11 +1972,14 @@ export function renderListeningStatus(container: HTMLElement, channelCode: numbe
 }
 
 export function renderVolumeWarning(container: HTMLElement): void {
-  container.innerHTML = `
+  container.insertAdjacentHTML(
+    'beforeend',
+    `
     <div class="status status--warning">
       Turn your volume up and keep this tab open — Sonic Talk sends and receives messages as sound.
     </div>
-  `;
+  `
+  );
 }
 ```
 

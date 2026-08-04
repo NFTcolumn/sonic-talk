@@ -1,1 +1,4 @@
-document.querySelector<HTMLDivElement>('#app')!.innerHTML = '<h1>Sonic Talk</h1>';
+import './styles.css';
+import { startApp } from './ui/app';
+
+void startApp(document.querySelector<HTMLDivElement>('#app')!);
