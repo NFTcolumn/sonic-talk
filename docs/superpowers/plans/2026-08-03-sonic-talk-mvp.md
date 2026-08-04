@@ -968,7 +968,7 @@ function bytesToSymbols(bytes: Uint8Array): number[] {
   return symbols;
 }
 
-export function encodePacketToSamples(bytes: Uint8Array): Float32Array {
+export function encodePacketToSamples(bytes: Uint8Array): Float32Array<ArrayBuffer> {
   const parts: Float32Array[] = [];
 
   for (let r = 0; r < PREAMBLE_REPEATS; r++) {
@@ -991,7 +991,7 @@ export function encodePacketToSamples(bytes: Uint8Array): Float32Array {
   return result;
 }
 
-export function samplesToAudioBuffer(samples: Float32Array, audioContext: BaseAudioContext): AudioBuffer {
+export function samplesToAudioBuffer(samples: Float32Array<ArrayBuffer>, audioContext: BaseAudioContext): AudioBuffer {
   const buffer = audioContext.createBuffer(1, samples.length, SAMPLE_RATE);
   buffer.copyToChannel(samples, 0);
   return buffer;
@@ -1260,7 +1260,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { MeshRelayEngine } from '../../src/relay/relayEngine';
 import { buildPacket, parsePacket, type Packet } from '../../src/protocol/packet';
 
-function makeEngine(overrides: Partial<Parameters<typeof MeshRelayEngine.prototype.constructor>[0]> = {}) {
+function makeEngine(overrides: Partial<ConstructorParameters<typeof MeshRelayEngine>[0]> = {}) {
   const onDisplay = vi.fn();
   const onTransmit = vi.fn();
   const scheduled: Array<{ fn: () => void; delayMs: number }> = [];

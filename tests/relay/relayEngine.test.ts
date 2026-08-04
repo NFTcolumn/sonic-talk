@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { MeshRelayEngine } from '../../src/relay/relayEngine';
 import { buildPacket, parsePacket, type Packet } from '../../src/protocol/packet';
 
-function makeEngine(overrides: Partial<Parameters<typeof MeshRelayEngine.prototype.constructor>[0]> = {}) {
+function makeEngine(overrides: Partial<ConstructorParameters<typeof MeshRelayEngine>[0]> = {}) {
   const onDisplay = vi.fn();
   const onTransmit = vi.fn();
   const scheduled: Array<{ fn: () => void; delayMs: number }> = [];
