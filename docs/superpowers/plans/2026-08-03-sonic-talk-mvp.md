@@ -1772,7 +1772,7 @@ describe('remainingChars', () => {
   });
 
   it('returns a negative number when over the limit', () => {
-    expect(remainingChars('THIS IS WAY TOO LONG', 15)).toBe(-6);
+    expect(remainingChars('THIS IS WAY TOO LONG', 15)).toBe(-5);
   });
 });
 ```
