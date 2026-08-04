@@ -473,7 +473,7 @@ Expected: FAIL — module does not exist.
 - [ ] **Step 3: Implement `src/protocol/alphabet.ts`**
 
 ```typescript
-export const COMPACT_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .,!?-'";
+export const COMPACT_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .,!?-':";
 // 44 symbols (codes 0-43), fits in 6 bits. Code 63 is reserved as PAD.
 
 export const PAD_CODE = 63;
